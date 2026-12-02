@@ -5,6 +5,83 @@ an exact result; the release notes on GitHub carry the full anchor
 lists. Versions below 1.0 may move the API between minor versions;
 such changes are called out here and in the release notes.
 
+## 0.17.0 (2026-12-02)
+
+Optics from Bloch matrices taken directly from any code, excitons, and
+tools for point defects in supercells, following the revised MoS2
+vacancy study the package comes from (T. M. Mahim, M. M. Rahman and
+A. S. M. Mohsin, "Sub-gap optical absorption of sulfur vacancies in
+monolayer MoS2: supercell size effects, vacancy arrangement, and a
+machine-learning Hamiltonian model", manuscript, 2026). The README is
+now a short overview, and the details moved to `docs/`. No public
+function was removed or renamed, and results of earlier calls are
+unchanged: all 18 examples of 0.16.0 print exactly what they printed
+before.
+
+### Added
+
+- `KSpaceModel(bloch_function, positions, norb, cell, gauge="periodic",
+  delta=1e-3, order=2, time_reversal_symmetric=False)`: a model defined
+  by a function k -> H(k) or (H(k), S(k)), as first-principles codes
+  and Wannier interpolations give them. The matrices are moved to the
+  atom-centered gauge, H_a = exp(-i k . tau_mu) H exp(i k . tau_nu),
+  and differentiated by central differences (error of order delta^2,
+  or delta^4 with `order=4`), as in Section 2.2 and Supplementary
+  Section S2 of the study. All optics, band, DOS, carrier, Boltzmann
+  and Berry-phase functions accept it; tools that need real-space
+  blocks refuse it with a message. `to_atomic_gauge` does the gauge
+  change alone. Why it matters: blocks rebuilt from H(k) on a coarse
+  mesh mix periodic images when hops reach beyond half the cell; the
+  energies at the mesh points stay right but the optics do not (28
+  times the peak in the test, factors of 66 to 290 in the study).
+  Tests: `tests/test_kspace.py`. Example 19.
+- `wannier_exciton(reduced_mass, eps, r0, n_states=3)`: s-states of an
+  electron-hole pair in a thin layer with the Rytova-Keldysh
+  interaction W(q) = 2 pi e^2 / [q (eps + r0 q)], from a large Gaussian
+  basis; and `keldysh_potential(r, eps, r0)`. Tests: the 2D hydrogen
+  series to 1e-5, the 1s binding energies of Goryca et al., Nat.
+  Commun. 10, 4172 (2019) for MoS2, MoSe2, MoTe2 and WS2 in hBN within
+  1.5 meV, and the study's 0.22 eV (hBN) and 0.57 eV (free standing).
+  Example 20.
+- `exciton_spectrum(model, omega, mu, mesh, eps, r0, n_valence=1,
+  n_conduction=1, scissor=0.0, exchange=True)`: the absorption of a
+  layer model with the electron-hole interaction, from the
+  Bethe-Salpeter equation in the Tamm-Dancoff form (Eqs. S3 to S5 of
+  the study): the screened attraction between Loewdin atom charges
+  spread as Gaussians, with the q + G = 0 term averaged over the
+  k-point cell, and the exchange term between the atom charges of the
+  transition densities. Without the interaction it equals
+  `sigma_optical` to 1e-10; a spinful copy of a layer gives the
+  singlets and three triplets per state of the spinless calculation;
+  shifting the crystal or moving an atom by a lattice vector changes
+  nothing. Tests: `tests/test_excitons.py`. Example 21.
+- `supercell`, `remove_sites`, `site_weights`, `defect_bands`,
+  `sigma_by_transition`, `integrated_absorption`,
+  `absorption_per_defect`, `mirror_operator` and `symmetry_labels`:
+  build supercells and vacancies, find the defect levels and the width
+  of their bands, split the optical conductivity into valence ->
+  defect, defect -> conduction and so on (a state is a defect state
+  above a Mulliken weight of 0.25 on chosen atoms, as in Supplementary
+  Section S3), the integrated sub-gap absorption and the absorption per
+  defect, and the even and odd states under a mirror plane. Tests:
+  `tests/test_defects.py` (a pristine supercell equals the primitive
+  cell on the equivalent mesh to 1e-10; the classes add up to the
+  total; a vacancy's band narrows from 0.35 eV to 1 meV while the
+  absorption per vacancy settles; opposite parities give zero in-plane
+  matrix elements). Examples 22 and 23.
+
+### Changed
+
+- The README is a short overview; examples, tutorials, conventions,
+  the function list, the checks and the limits are in `docs/`, which
+  now ships in the source distribution. `tests/test_tutorials.py`
+  reads the tutorial output from `docs/tutorials.md`.
+- The Berry-phase functions take the lattice-gauge matrices of a
+  `KSpaceModel` from its `bloch_periodic` method.
+- The citation of the study the package comes from now names the
+  revised manuscript, and says that its first version took the
+  k-derivatives from blocks rebuilt on a coarse mesh.
+
 ## 0.16.0 (2026-11-25)
 
 The strong and weak Z2 indices of 3D crystals, overlapping orbitals in

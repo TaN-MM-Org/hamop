@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hamop"
-version = "0.16.0"
-description = "One tight-binding Hamiltonian, every observable: bands, DOS, Kubo optical conductivity and NEGF transmission from the same real-space blocks, nonorthogonal bases included"
+version = "0.17.0"
+description = "One tight-binding Hamiltonian, every observable: bands, DOS, Kubo optics with excitons, defect absorption and NEGF transmission from the same matrices, nonorthogonal bases and first-principles H(k) included"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Tanvir M. Mahim", email = "tanvir.mahim@bracu.ac.bd" }]
 requires-python = ">=3.9"
-keywords = ["tight binding", "Kubo-Greenwood", "NEGF", "Landauer", "optical conductivity", "quantum transport", "LCAO"]
+keywords = ["tight binding", "Kubo-Greenwood", "NEGF", "Landauer", "optical conductivity", "quantum transport", "LCAO", "excitons", "Bethe-Salpeter", "point defects"]
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
 classifiers = [
   "Development Status :: 3 - Alpha",

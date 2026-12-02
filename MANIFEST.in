@@ -1,5 +1,6 @@
 # Source distribution extras (since 0.14.0): the tutorial scripts, so that
 # tests/test_tutorials.py runs from the unpacked sdist, and the release
-# notes and citation metadata.
+# notes and citation metadata; since 0.17.0 the documentation pages.
 graft examples
+graft docs
 include CHANGELOG.md CITATION.cff CONTRIBUTING.md
