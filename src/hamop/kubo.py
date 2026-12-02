@@ -14,7 +14,7 @@ interband matrix element at k is
 which is what makes the result invariant under a rigid shift
 H -> H + c S of the energy zero; the test suite asserts that
 invariance to near machine precision, along with the textbook anchors
-described in the README.
+described in docs/checks.md.
 
 Convention: the real part of the sheet conductivity is returned in
 units of e^2 / (4 hbar) -- for reference, that unit is exactly the

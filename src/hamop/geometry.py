@@ -62,7 +62,7 @@ optics, whose velocity with overlap, dH/dk - (e_n + e_m)/2 dS/dk,
 corresponds to position matrix elements S_ij (tau_i + tau_j) / 2 for
 which x and y do not commute; that is why the Hall conductivity of
 :func:`hamop.sigma_tensor` is not exactly quantized with overlap (see
-the README, "Limits").
+docs/limits.md).
 
 Conventions: k Cartesian in 1/Angstrom, so g is in Angstrom^2 and
 Omega in Angstrom^2.  Intra-atomic dipole blocks (``set_dipole``) do

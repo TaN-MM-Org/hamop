@@ -6,10 +6,18 @@ Kubo-Greenwood optical conductivity and Landauer transmission from the
 same matrices, so that spectral, optical and transport statements about
 one model can never drift apart.
 
-Methodological basis: the study "Learning the quantum Hamiltonian of
-defective monolayer MoS2 reveals collective vacancy brightness
-decoupled from defect count" (code:
-https://github.com/Tanvir-Mahmud-Mahim/mos2-vacancy-optics); this
+Since 0.17.0 it also takes the Bloch matrices H(k), S(k) straight from
+any code that gives them (`KSpaceModel`), computes excitons in thin
+layers (`wannier_exciton`, `exciton_spectrum`), and analyzes point
+defects in supercells (`supercell`, `sigma_by_transition`,
+`absorption_per_defect`).
+
+Where it comes from: the study of sulfur vacancies in monolayer MoS2 by
+T. M. Mahim, M. M. Rahman and A. S. M. Mohsin, revised as "Sub-gap
+optical absorption of sulfur vacancies in monolayer MoS2: supercell
+size effects, vacancy arrangement, and a machine-learning Hamiltonian
+model" (manuscript, 2026; code:
+https://github.com/Tanvir-Mahmud-Mahim/mos2-vacancy-optics). This
 package is the general-purpose engine distilled from that pipeline.
 """
 from .berry import berry_curvature, berry_phase, chern_number
@@ -44,10 +52,22 @@ from .boltzmann import boltzmann_transport
 from .geometry import (quantum_geometric_tensor, quantum_metric,
                        quantum_weight)
 from .wilson import hybrid_wannier_centers, z2_invariant, z2_invariant_3d
+from .kspace import KSpaceModel, to_atomic_gauge
+from .excitons import (ExcitonSpectrum, WannierExciton, exciton_spectrum,
+                       keldysh_potential, wannier_exciton)
+from .defects import (DefectBand, absorption_per_defect, defect_bands,
+                      integrated_absorption, mirror_operator, remove_sites,
+                      sigma_by_transition, site_weights, supercell,
+                      symmetry_labels)
 
-__version__ = "0.16.0"
+__version__ = "0.17.0"
 __all__ = [
-    "TightBindingModel", "gen_eigh",
+    "TightBindingModel", "gen_eigh", "KSpaceModel", "to_atomic_gauge",
+    "wannier_exciton", "WannierExciton", "keldysh_potential",
+    "exciton_spectrum", "ExcitonSpectrum",
+    "supercell", "remove_sites", "site_weights", "defect_bands",
+    "DefectBand", "sigma_by_transition", "integrated_absorption",
+    "absorption_per_defect", "mirror_operator", "symmetry_labels",
     "bands", "dos", "fermi_level", "band_edges", "k_path",
     "sigma_optical", "sigma_tensor", "drude_weight", "carrier_count",
     "berry_phase", "berry_curvature", "chern_number", "chern_marker",

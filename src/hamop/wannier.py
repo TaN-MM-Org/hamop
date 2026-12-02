@@ -406,8 +406,8 @@ def from_wannier90_tb(path: Union[str, PathLike], dim: Optional[int] = None,
     Re <m0|r|m0> (the Wannier centers as the position operator of the
     file gives them).  The off-diagonal elements <m0|r|nR> are read
     (see :func:`load_wannier90_tb`) but not used: the package's optics
-    use the site-diagonal position operator throughout (README,
-    "Limits").
+    use the site-diagonal position operator throughout (see
+    docs/limits.md).
 
     dim : number of periodic directions.  Default: trailing R
         components that are zero for every R are dropped, so a 2D

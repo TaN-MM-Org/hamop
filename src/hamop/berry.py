@@ -70,6 +70,8 @@ __all__ = ["berry_phase", "chern_number", "berry_curvature",
 def _bloch_periodic(model, k):
     """H(k), S(k) in the periodic gauge: phase exp(i k . R) with R the
     lattice vector only, so H(k + G) = H(k) exactly."""
+    if hasattr(model, "bloch_periodic"):          # a KSpaceModel
+        return model.bloch_periodic(k)
     k = model._kvec(k)
     n = model.nao
     H = np.zeros((n, n), dtype=complex)
@@ -409,6 +411,11 @@ def _bloch_periodic_many(model, K):
     """`_bloch_periodic` for every row of K: (nk, n, n) H and S, the
     same blocks and Hermitization, assembled with one array operation
     per block (new in 0.14.0)."""
+    if hasattr(model, "bloch_periodic"):          # a KSpaceModel
+        HS = [model.bloch_periodic(k) for k in K]
+        H = np.array([h for h, _ in HS])
+        S = np.array([s for _, s in HS]) if model.has_overlap() else None
+        return H, S
     nk, n = K.shape[0], model.nao
     H = np.zeros((nk, n, n), dtype=complex)
     S = np.zeros((nk, n, n), dtype=complex)

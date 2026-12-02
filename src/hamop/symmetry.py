@@ -19,7 +19,7 @@ only.  It is NOT valid for direction-resolved quantities such as
 sigma_xx or the Drude weight, whose k-integrands are not invariant
 under a rotation that mixes Cartesian axes; use the plain grid or the
 time-reversal fold (which is valid for them) there.  The docstring
-says so and the README repeats it.
+says so and docs/limits.md repeats it.
 """
 from __future__ import annotations
 
