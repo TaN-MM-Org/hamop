@@ -1,6 +1,6 @@
 """Each tutorial under examples/ runs, and every number it prints agrees
-with the output quoted in its docstring (and in the README) to the last
-printed digit."""
+with the output quoted in its docstring (and in docs/tutorials.md) to
+the last printed digit."""
 import os
 import re
 import subprocess
@@ -50,7 +50,11 @@ def test_tutorial_prints_the_quoted_numbers(name):
             assert abs(float(a) - float(b)) <= 1.01 * _ulp(b), (g, w)
 
 
-def test_readme_quotes_the_tutorial_output():
-    readme = open(os.path.join(os.path.dirname(HERE), "README.md")).read()
+def test_docs_quote_the_tutorial_output():
+    path = os.path.join(os.path.dirname(HERE), "docs", "tutorials.md")
+    if not os.path.exists(path):
+        pytest.skip("docs/ is not in this distribution")
+    readme = open(os.path.join(os.path.dirname(HERE), "docs",
+                               "tutorials.md")).read()
     for name in TUTORIALS:
         assert _quoted(os.path.join(EXAMPLES, name)).strip() in readme

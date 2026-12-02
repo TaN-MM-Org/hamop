@@ -103,7 +103,7 @@ def test_geometry_with_overlap_integrates_to_the_chern_number():
 
 
 def test_hall_conductivity_with_overlap_is_not_exactly_quantized():
-    """A documented limit, pinned so that the README number stays true.
+    """A documented limit, pinned so that the number in docs/limits.md stays true.
     The optics use the velocity dH/dk - (e_n + e_m)/2 dS/dk, whose
     position matrix elements S_ij (tau_i + tau_j)/2 do not commute
     between x and y; the Kubo sigma_xy(0) of the insulating Haldane model
