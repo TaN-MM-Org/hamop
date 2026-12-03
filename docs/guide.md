@@ -2,54 +2,54 @@
 
 ## Words used here
 
-- **Site, orbital** -- an atom (site) carries one or more orbitals, the
+- **Site, orbital**: an atom (site) carries one or more orbitals, the
   states an electron can occupy there.
-- **Hopping** -- the energy that couples an orbital on one site to an
+- **Hopping**: the energy that couples an orbital on one site to an
   orbital on another. You give each coupling once, in one direction;
   the reverse direction is added for you.
-- **Hermitian** -- a matrix equal to its own conjugate transpose. An
+- **Hermitian**: a matrix equal to its own conjugate transpose. An
   energy matrix must be Hermitian so that its energies are real; the
   reverse hopping added for you is the "Hermitian partner" of the one
   you give.
-- **Overlap, nonorthogonal basis** -- in some models neighboring
+- **Overlap, nonorthogonal basis**: in some models neighboring
   orbitals are not independent: they overlap by an amount `s`. The
   overlap matrix is called `S`. If you give no overlap, `S` is the
   identity (an **orthogonal basis**).
-- **Periodic model, unit cell** -- a crystal repeats one unit cell.
+- **Periodic model, unit cell**: a crystal repeats one unit cell.
   The package handles periodicity in any number of directions, and
   also **finite** models (a molecule, a flake, a device) with no
   repetition (`cell=None`). Since 0.14.0 a model can also repeat in
   fewer directions than its space has, such as a **ribbon** that
   repeats along x but has a finite width in y (example 14).
-- **Wave vector k, Brillouin zone, k-mesh** -- in a crystal each
+- **Wave vector k, Brillouin zone, k-mesh**: in a crystal each
   electron state carries a wave vector `k`. All distinct `k` fill one
   cell of "k-space" called the Brillouin zone. Many results are sums
   over an even grid of `k` points, the **k-mesh** (`mesh=` in the
   functions).
-- **Bloch Hamiltonian H(k)** -- the model's energy matrix at one `k`.
+- **Bloch Hamiltonian H(k)**: the model's energy matrix at one `k`.
   Its eigenvalues are the band energies at that `k`.
-- **Band structure, band gap** -- the band energies as `k` varies. A
+- **Band structure, band gap**: the band energies as `k` varies. A
   gap is an energy range with no states.
-- **Density of states (DOS)** -- how many states lie near each energy.
-- **Chemical potential `mu`, filling** -- states below `mu` are
+- **Density of states (DOS)**: how many states lie near each energy.
+- **Chemical potential `mu`, filling**: states below `mu` are
   occupied (smoothly, at temperature `T`); the filling is the number
   of occupied states per cell.
-- **Optical conductivity** -- how strongly light of photon energy
+- **Optical conductivity**: how strongly light of photon energy
   `hbar omega` is absorbed. It is computed with the Kubo-Greenwood
   formula (the standard weak-field response formula) and returned in
   units of `e^2/(4 hbar)`. That unit is the measured absorption
   plateau of graphene, so graphene gives about 1.
-- **Broadening `eta`** -- a small energy width given to each sharp
+- **Broadening `eta`**: a small energy width given to each sharp
   line, so that sums over a finite k-mesh give smooth curves.
-- **Drude weight** -- the part of the conductivity carried by freely
+- **Drude weight**: the part of the conductivity carried by freely
   moving electrons in a metal (the "intraband" part).
-- **Transmission T(E)** -- the number of electron channels that pass
+- **Transmission T(E)**: the number of electron channels that pass
   through a device at energy `E`; in the Landauer picture the
   conductance is this number times `e^2/h` per spin. The device sits
   between two semi-infinite **leads** (wires), and is cut into
   **principal layers** that couple only to their nearest neighbors.
   The method is the **nonequilibrium Green function (NEGF)** method.
-- **Conductance, Seebeck coefficient, Lorenz ratio** -- at a finite
+- **Conductance, Seebeck coefficient, Lorenz ratio**: at a finite
   temperature `T` a measurement averages `T(E)` over a window of a few
   `kT` around the chemical potential (`k` is Boltzmann's constant). The
   conductance is that average times the number of spin directions,
@@ -58,29 +58,29 @@
   difference across the device. The Lorenz ratio is the heat
   conductance carried by the electrons divided by `G T`; for a smooth
   `T(E)` it is close to `(pi^2/3)(k/e)^2 = 2.443e-8 V^2/K^2`.
-- **Relaxation time `tau`, Boltzmann transport** -- in a bulk crystal
+- **Relaxation time `tau`, Boltzmann transport**: in a bulk crystal
   or a large sheet an electron scatters, on average, after a time
   `tau`. In the Boltzmann picture the conductivity, the Seebeck
   coefficient and the heat conductivity of the electrons follow from
   the band velocities and `tau`. The size of `tau` drops out of the
   Seebeck coefficient, but how `tau` changes with energy does not
   (tutorial 3).
-- **Green function** -- the matrix `(zS - H)^-1` at the complex
+- **Green function**: the matrix `(zS - H)^-1` at the complex
   energy `z = E + i eta`. Its imaginary part gives the local density
   of states (the DOS on each orbital, **LDOS**), and the transmission
   is built from it.
-- **Self-energy** -- a term added to a layer's Hamiltonian that
+- **Self-energy**: a term added to a layer's Hamiltonian that
   describes what the rest of the system (a lead, disorder, a probe)
   does to it.
-- **Zeeman term, spin-orbit coupling** -- energy terms that act on
+- **Zeeman term, spin-orbit coupling**: energy terms that act on
   the electron's spin: the Zeeman term comes from a magnetic field and
   splits each level by `2B` (`B` in eV); spin-orbit coupling comes
   from the electron's own motion.
-- **Berry phase, Chern number** -- properties of how the electron
+- **Berry phase, Chern number**: properties of how the electron
   states change as `k` moves. The Chern number is a whole number that
   cannot change unless a band gap closes. It sets the quantized Hall
   conductivity `C e^2/h`.
-- **Z2 index, quantum spin Hall insulator** -- in a crystal with
+- **Z2 index, quantum spin Hall insulator**: in a crystal with
   time-reversal symmetry (no magnetic field, no magnetic order) the
   Chern number is always zero. The topological number is then the Z2
   index: 1 for a quantum spin Hall insulator, whose edges carry
@@ -89,41 +89,41 @@
   a band gap closes. A 3D crystal has four such indices: a **strong**
   topological insulator has `nu0 = 1`, a **weak** one (like a stack of
   2D layers) has `nu0 = 0` and some other index 1 (example 16).
-- **Hybrid Wannier center** -- the average position, along one lattice
+- **Hybrid Wannier center**: the average position, along one lattice
   direction, of an electron state that is localized along that
   direction and spread out along the other. How these centers move as
   the other component of `k` changes gives both the Chern number and
   the Z2 index.
-- **Quantum metric** -- how fast the occupied electron states change
+- **Quantum metric**: how fast the occupied electron states change
   as `k` moves; the Berry curvature is its partner.
-- **Kernel polynomial method (KPM)** -- a way to get the DOS and the
+- **Kernel polynomial method (KPM)**: a way to get the DOS and the
   conductivity of very large finite models without computing every
   eigenvalue.
-- **Atom-centered gauge** -- a choice of the phases of the Bloch
+- **Atom-centered gauge**: a choice of the phases of the Bloch
   matrices in which each orbital carries the phase of its own atom's
   position, `exp(i k . tau)`. The velocity of the electron is then
   simply the k-derivative of these matrices. Many first-principles
   codes use the lattice gauge instead, with the phase of the cell only;
   `KSpaceModel` converts between the two.
-- **Exciton** -- an excited electron bound to the hole it left behind.
+- **Exciton**: an excited electron bound to the hole it left behind.
   In a single layer the binding is strong (a few hundred meV), and the
   absorption below and near the band gap comes from excitons.
-- **Bethe-Salpeter equation** -- the equation whose solutions are the
+- **Bethe-Salpeter equation**: the equation whose solutions are the
   exciton states, as mixtures of many electron-hole transitions
   (`exciton_spectrum`); the hydrogen-like equation of `wannier_exciton`
   is its simplest form, for two parabolic bands.
-- **Rytova-Keldysh interaction** -- the attraction between charges in
+- **Rytova-Keldysh interaction**: the attraction between charges in
   a thin layer, `W(q) = 2 pi e^2 / [q (eps + r0 q)]`: like `1/(eps r)`
   far apart and weaker, only logarithmic, below the screening length
   `r0`.
-- **Supercell, vacancy** -- a supercell repeats the primitive cell
+- **Supercell, vacancy**: a supercell repeats the primitive cell
   several times; a vacancy is an atom taken out of it. The vacancy then
   meets its periodic copies, which is the main error of such a
   calculation until the cell is large enough.
-- **Mulliken weight** -- the part of a state that lies on chosen atoms,
+- **Mulliken weight**: the part of a state that lies on chosen atoms,
   counted so that the weights of all atoms add up to one also with
   overlapping orbitals.
-- **Mirror parity** -- whether a state stays the same (even) or changes
+- **Mirror parity**: whether a state stays the same (even) or changes
   sign (odd) when reflected in a mirror plane of the crystal.
 
 ## Install, units and conventions

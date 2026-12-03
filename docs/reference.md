@@ -5,7 +5,7 @@ gives its inputs, units and conventions.
 
 **The model**
 
-- `TightBindingModel(positions, norb, cell=None)` -- sites, orbitals
+- `TightBindingModel(positions, norb, cell=None)`: sites, orbitals
   per site and lattice vectors. `add_hop(i, j, image, H_block,
   S_block=None)` adds a hopping (and optional overlap) block;
   `set_dipole(i, X)` adds on-site position blocks; `bloch(k)` and
@@ -15,7 +15,7 @@ gives its inputs, units and conventions.
   0.14.0) gives the reciprocal lattice vectors. The cell may have fewer
   lattice vectors than Cartesian dimensions (a ribbon, example 14);
   lattice vectors that are linearly dependent are refused.
-- `gen_eigh(H, S)` -- eigenvalues of `H c = E S c`. It drops overlap
+- `gen_eigh(H, S)`: eigenvalues of `H c = E S c`. It drops overlap
   directions below a threshold ("canonical orthogonalization"; Szabo
   and Ostlund, *Modern Quantum Chemistry*, sec. 3.4.5), so a nearly
   redundant set of orbitals does not produce huge wrong eigenvalues.
@@ -32,15 +32,15 @@ gives its inputs, units and conventions.
 
 **Optics**
 
-- `sigma_optical` -- the real optical conductivity (Gaussian or
+- `sigma_optical`: the real optical conductivity (Gaussian or
   Lorentzian broadening).
-- `sigma_tensor` -- the complex conductivity tensor component
+- `sigma_tensor`: the complex conductivity tensor component
   `sigma_ab(omega)` between bands, including the Hall component
   `sigma_xy`.
-- `drude_weight` -- the intraband (Drude) weight. Where bands are
+- `drude_weight`: the intraband (Drude) weight. Where bands are
   degenerate at a k-point it sums over the degenerate pairs, so the
   result does not depend on which eigenvectors the solver returns.
-- `carrier_count` -- occupied states per cell, spin included.
+- `carrier_count`: occupied states per cell, spin included.
 
 **Topology and band geometry**
 
@@ -52,9 +52,9 @@ gives its inputs, units and conventions.
   with few occupied bands. Since 0.16.0 `chern_number` refuses
   occupied bands that touch the empty ones at a grid point
   (`gap_min`), where the Chern number is not defined.
-- `chern_marker` -- the local Chern marker of a finite 2D model
+- `chern_marker`: the local Chern marker of a finite 2D model
   (Bianco and Resta, Phys. Rev. B 84, 241106(R) (2011)).
-- `hybrid_wannier_centers`, `z2_invariant` (new in 0.15.0) -- the
+- `hybrid_wannier_centers`, `z2_invariant` (new in 0.15.0): the
   eigenvalues of the Wilson loop of the occupied bands as hybrid
   Wannier centers, and from their flow the Z2 index of a 2D crystal
   with time-reversal symmetry (Kane and Mele, Phys. Rev. Lett. 95,
@@ -63,18 +63,18 @@ gives its inputs, units and conventions.
   075119 (2011); its refinement checks are of the kind used by the
   Z2Pack code, Gresch et al., Phys. Rev. B 95, 075146 (2017)).
   Example 15. Both handle overlap, in both frames.
-- `z2_invariant_3d` (new in 0.16.0) -- the strong and weak Z2 indices
+- `z2_invariant_3d` (new in 0.16.0): the strong and weak Z2 indices
   `nu0;(nu1 nu2 nu3)` of a 3D crystal with time-reversal symmetry
   (Fu, Kane and Mele, Phys. Rev. Lett. 98, 106803 (2007)), from the
   2D index of six planes of its Brillouin zone. Example 16.
-- `berry_dipole`, `band_curvatures`, `fermi_occupation` -- the Berry
+- `berry_dipole`, `band_curvatures`, `fermi_occupation`: the Berry
   curvature dipole behind the nonlinear Hall effect (Sodemann and Fu,
   Phys. Rev. Lett. 115, 216806 (2015)), computed in two independent
   ways (`method="grad"` or `"fermi"`), the per-band curvature, and the
   Fermi occupation factor. Since 0.16.0 they take models with overlap
   (the curvature of the atomic frame, and band velocities with their
   `dS/dk` term).
-- `quantum_geometric_tensor`, `quantum_metric`, `quantum_weight` --
+- `quantum_geometric_tensor`, `quantum_metric`, `quantum_weight`:
   the quantum metric and Berry curvature of the occupied states
   (Provost and Vallee, Commun. Math. Phys. 76, 289 (1980); Peotta and
   Torma, Nat. Commun. 6, 8944 (2015); Onishi and Fu, PRX 14, 011052
@@ -83,21 +83,21 @@ gives its inputs, units and conventions.
 
 **Spin and magnetic fields**
 
-- `with_spin` -- a spinful copy of a model; `PAULI` -- the Pauli
-  matrices, for adding Zeeman or spin-orbit terms; `kane_mele` -- the
+- `with_spin`: a spinful copy of a model; `PAULI`: the Pauli
+  matrices, for adding Zeeman or spin-orbit terms; `kane_mele`: the
   Kane-Mele model (Kane and Mele, Phys. Rev. Lett. 95, 226801 (2005)),
   since 0.15.0 with the optional Rashba (`lam_r`) and staggered
   (`lam_v`) terms of Kane and Mele, Phys. Rev. Lett. 95, 146802 (2005).
-- `with_peierls` -- a uniform magnetic field on a finite model, by
+- `with_peierls`: a uniform magnetic field on a finite model, by
   Peierls substitution: each hopping gets a phase set by the magnetic
   flux (Peierls, Z. Phys. 80, 763 (1933)).
-- `magnetic_supercell` -- a periodic 2D model at rational flux `p/q`
+- `magnetic_supercell`: a periodic 2D model at rational flux `p/q`
   per cell: the unit cell is repeated `q` times so that the field fits
   it (a Hofstadter magnetic cell).
 
 **Transport**
 
-- `transmission` -- T(E) by a recursive sweep through the layers;
+- `transmission`: T(E) by a recursive sweep through the layers;
   `transmission_direct` and `transmission_sparse` compute the same
   quantity by dense and by sparse inversion. `sancho_rubio` gives
   the surface Green function of a lead (Lopez Sancho, Lopez Sancho
@@ -105,22 +105,22 @@ gives its inputs, units and conventions.
   against the lead's own Dyson equation, and when the decimation
   fails that check it is recomputed from the lead's decaying modes
   (Lee and Joannopoulos, Phys. Rev. B 23, 4988 and 4997 (1981)).
-- `principal_layers` -- cuts a finite model into layers along an axis
+- `principal_layers`: cuts a finite model into layers along an axis
   and checks that no coupling skips a layer.
-- `buttiker_transmission` -- one dephasing probe, an imaginary
+- `buttiker_transmission`: one dephasing probe, an imaginary
   contact that scrambles the phase of the electrons passing it but
-  draws no net current (Buttiker, Phys. Rev. B 33, 3020 (1986)); `multiprobe_transmission` -- probes on many
+  draws no net current (Buttiker, Phys. Rev. B 33, 3020 (1986)); `multiprobe_transmission`: probes on many
   layers (D'Amato and Pastawski, Phys. Rev. B 41, 7411 (1990));
-  `scba_transmission` -- averaged on-site disorder, solved
+  `scba_transmission`: averaged on-site disorder, solved
   self-consistently (the self-consistent Born approximation, SCBA).
-- `device_greens`, `device_ldos`, `bond_currents` -- the device Green
+- `device_greens`, `device_ldos`, `bond_currents`: the device Green
   function, the local density of states per orbital, and the map of
   currents between orbitals (Paulsson and Brandbyge, Phys. Rev. B 76,
   115117 (2007)); since 0.16.0 `bond_currents` takes overlap too
   (example 18).
 - `transmission`, `transmission_direct` and `transmission_sparse` also
   accept your own self-energy per layer (`sigma_int`).
-- `landauer_conductance`, `landauer_current`, `thermoelectric` -- the
+- `landauer_conductance`, `landauer_current`, `thermoelectric`: the
   conductance, the current at a finite bias, and the Seebeck
   coefficient, electronic heat conductance and Lorenz ratio at a
   finite temperature, from `T(E)` sampled on an energy grid (example
@@ -130,11 +130,11 @@ gives its inputs, units and conventions.
 
 **Large systems**
 
-- `bloch_sparse`, `bloch_derivative_sparse` -- the same matrices as
+- `bloch_sparse`, `bloch_derivative_sparse`: the same matrices as
   `bloch` and `bloch_derivative`, stored sparse.
-- `lowest_bands` -- only the lowest few eigenvalues (Lanczos method,
+- `lowest_bands`: only the lowest few eigenvalues (Lanczos method,
   an iterative solver that never forms the full eigenvector set).
-- `kpm_dos`, `kpm_sigma` -- DOS and optical conductivity of large
+- `kpm_dos`, `kpm_sigma`: DOS and optical conductivity of large
   finite models by the kernel polynomial method (Weisse, Wellein,
   Alvermann and Fehske, Rev. Mod. Phys. 78, 275 (2006)).
 
@@ -147,17 +147,17 @@ gives its inputs, units and conventions.
 
 **Interpolation and file exchange**
 
-- `fourier_interpolation`, `FourierInterpolator` -- sample `H(k)` on a
+- `fourier_interpolation`, `FourierInterpolator`: sample `H(k)` on a
   grid, transform to real space, and evaluate at any `k`.
-- `from_wannier90`, `load_wannier90_hr`, `save_wannier90_hr` -- read
+- `from_wannier90`, `load_wannier90_hr`, `save_wannier90_hr`: read
   and write the Wannier90 `seedname_hr.dat` format.
-- `from_wannier90_tb`, `load_wannier90_tb` -- read the Wannier90
+- `from_wannier90_tb`, `load_wannier90_tb`: read the Wannier90
   `seedname_tb.dat` format, which also carries the lattice vectors and
   the position matrix elements (example 10).
 
 **Fitting to measurements**
 
-- `fit_bands`, `BandFit`, `band_information`, `design_kpoints` --
+- `fit_bands`, `BandFit`, `band_information`, `design_kpoints`:
   example 6; `design_kpoints` uses greedy D-optimal selection, which
   adds, one at a time, the k-point that most shrinks the joint
   uncertainty of the parameters (Pukelsheim, Optimal Design of
@@ -179,10 +179,10 @@ gives its inputs, units and conventions.
 
 **Carrier density and gating**
 
-- `carrier_density` -- the net density of added electrons (negative
+- `carrier_density`: the net density of added electrons (negative
   for holes) at a chemical potential, per cm^2 for a 2D model (per cm
   in 1D, per cm^3 in 3D), counted from a neutral filling you give.
-- `chemical_potential_from_density` (tutorial 1) -- the inverse: the
+- `chemical_potential_from_density` (tutorial 1): the inverse, giving the
   chemical potential that holds a measured density (from the Hall
   effect or from the gate voltage), with the interval that the
   density's error bar maps to, `dn/dmu` and the quantum capacitance
@@ -194,7 +194,7 @@ gives its inputs, units and conventions.
 
 **Bulk transport (new in 0.14.0)**
 
-- `boltzmann_transport` -- the conductivity tensor, the Seebeck tensor,
+- `boltzmann_transport`: the conductivity tensor, the Seebeck tensor,
   the electronic thermal conductivity at zero current and the Lorenz
   ratio of a periodic model, in the relaxation-time approximation of
   the Boltzmann equation (Madsen and Singh, Comput. Phys. Commun. 175,
@@ -217,7 +217,7 @@ gives its inputs, units and conventions.
 **Optics from external Bloch matrices (new in 0.17.0)**
 
 - `KSpaceModel(bloch_function, positions, norb, cell, gauge="periodic",
-  delta=1e-3, order=2)` -- a model defined by a function that returns
+  delta=1e-3, order=2)`: a model defined by a function that returns
   H(k), or H(k) and S(k), at any wave vector, as density-functional
   codes and Wannier interpolations do (example 19). It moves the
   matrices to the atom-centered gauge and takes the k-derivatives by
@@ -233,13 +233,13 @@ gives its inputs, units and conventions.
 
 **Excitons (new in 0.17.0)**
 
-- `wannier_exciton(reduced_mass, eps, r0, n_states=3)` -- the 1s, 2s,
+- `wannier_exciton(reduced_mass, eps, r0, n_states=3)`: the 1s, 2s,
   ... levels and radii of an electron-hole pair in a thin layer with the
   Rytova-Keldysh interaction (example 20); `binding_energy` is the 1s
   one. `keldysh_potential(r, eps, r0)` is the interaction in real
   space.
 - `exciton_spectrum(model, omega, mu, mesh, eps, r0, n_valence=1,
-  n_conduction=1, scissor=0.0, exchange=True)` -- the absorption of a
+  n_conduction=1, scissor=0.0, exchange=True)`: the absorption of a
   layer model with the electron-hole interaction, from the
   Bethe-Salpeter equation in the Tamm-Dancoff form on a uniform k-mesh
   (example 21). The attraction acts between the Loewdin charges that
