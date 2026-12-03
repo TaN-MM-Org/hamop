@@ -5,6 +5,15 @@ an exact result; the release notes on GitHub carry the full anchor
 lists. Versions below 1.0 may move the API between minor versions;
 such changes are called out here and in the release notes.
 
+## 0.17.1 (2026-12-03)
+
+Documentation only: no code, results or printed output changed.
+
+### Changed
+
+- Plainer wording in `docs/`: the double hyphen used as a dash is
+  replaced by a colon, a comma or parentheses.
+
 ## 0.17.0 (2026-12-02)
 
 Optics from Bloch matrices taken directly from any code, excitons, and
