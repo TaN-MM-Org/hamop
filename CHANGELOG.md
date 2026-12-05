@@ -5,6 +5,29 @@ an exact result; the release notes on GitHub carry the full anchor
 lists. Versions below 1.0 may move the API between minor versions;
 such changes are called out here and in the release notes.
 
+## 0.18.0 (2026-12-05)
+
+Localization in two dimensions, used in the Supplemental Material of
+the letter "Mg-capped GaN hole gases sit among neutral Mg at the
+two-dimensional metal-insulator crossover" (manuscript, 2026), which
+cites hamop. No earlier result changes: examples 1 to 23 print the
+same as with 0.17.0.
+
+### Added
+
+- `weak_localization_beta`: the scaling function beta(g) of a 2D metal
+  from the perturbative series of the nonlinear sigma model, for the
+  orthogonal (five loops), unitary and symplectic classes.
+- `anderson_layers`, `anderson_conductance`, `anderson_flow`: the
+  Anderson model on the square lattice between clean leads, its
+  two-terminal conductances from the recursive Green function, and the
+  numerical slope d <ln g> / d ln L between two sizes.
+- Example 24 in `docs/examples.md`.
+- Anchors (`tests/test_localization.py`): the printed series, the
+  numbers of the letter's Supplemental Material, the channel count of a
+  clean strip, the dense NEGF route, and Thouless's localization length
+  in one dimension.
+
 ## 0.17.1 (2026-12-03)
 
 Documentation only: no code, results or printed output changed.

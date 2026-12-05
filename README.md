@@ -35,7 +35,10 @@ computes:
   **excitons**, the bound electron-hole pairs that dominate it, and
   the sub-gap absorption of **point defects** in supercells: their
   levels, how the result depends on the cell size, and which
-  transitions absorb.
+  transitions absorb;
+- (new in 0.18.0) the scaling of the conductance of a disordered 2D
+  metal: the perturbative scaling function (weak localization and
+  antilocalization) and the Anderson model on the square lattice.
 
 The point of the package is that all of these come from the *same*
 matrices. When the optics and the energy levels of one model are
