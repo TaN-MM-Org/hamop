@@ -150,6 +150,14 @@ doubtful number, when:
 
 These are deliberate choices, not oversights:
 
+- `weak_localization_beta` is an asymptotic series in 1/g: good for g
+  above about 2, rough near 1, meaningless deep in the insulator.
+  `anderson_flow` uses the two-terminal conductance of square samples
+  between clean leads, so for g of the order of the number of channels
+  the leads' contact resistance is part of it; the slope from two
+  sizes is a finite difference, and its error bar is the sampling error
+  only. The Anderson model is spinless with uniform on-site disorder.
+
 - The velocity uses the site-diagonal position approximation; the
   intra-atomic part enters only through the dipole blocks you supply.
 - `sigma_optical` sums transitions between bands only (pairs closer

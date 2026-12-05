@@ -252,6 +252,25 @@ gives its inputs, units and conventions.
   transition energy and `binding_energy()`; with `interaction=False`
   it equals `sigma_optical`.
 
+**Localization in two dimensions (new in 0.18.0)**
+
+- `weak_localization_beta(g, symmetry="orthogonal", loops=None)`: the
+  scaling function beta(g) = d ln g / d ln L of a 2D metal from the
+  perturbative series in t = 1/(pi g) (g in e^2/h, summed over spin),
+  orthogonal (to five loops), unitary or symplectic (Y. Ueoka and K.
+  Slevin, arXiv:1708.00152, Eqs. (11) to (13)); `loops` keeps fewer
+  terms (example 24).
+- `anderson_layers(length, width, disorder, rng, hopping=1.0,
+  periodic=False)`: one sample of the Anderson model on the square
+  lattice as the layer blocks the NEGF functions take, between clean
+  leads.
+- `anderson_conductance(length, width, disorder, samples=100,
+  energy=0.0, seed=0, ...)`: two-terminal conductances (one spin,
+  e^2/h) of many samples, from the recursive Green function.
+- `anderson_flow(size_small, size_large, disorder, samples=100, ...)`:
+  the numerical slope d <ln g> / d ln L between square samples of two
+  sizes, with its sampling error and the typical conductances.
+
 **Defects in supercells (new in 0.17.0)**
 
 - `supercell(model, size)` repeats a model; `remove_sites(model,

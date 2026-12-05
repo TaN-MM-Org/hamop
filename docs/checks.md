@@ -1,6 +1,6 @@
 # How the results are checked
 
-345 automated tests run on every change, on Python 3.9, 3.10, 3.11,
+350 automated tests run on every change, on Python 3.9, 3.10, 3.11,
 3.12, 3.13 and 3.14, and once more on Python 3.10 with the oldest
 NumPy (1.22.0) and SciPy (1.8.0) the package allows. The numerical
 tests compare the package with a closed-form result, a symmetry, or a
@@ -350,6 +350,27 @@ tolerances the tests use:
   lattice matches its closed-form bands to 1e-12 and, built a second
   way as a 2D model with a vacuum cell, gives the same DOS, optics and
   Boltzmann results to 1e-12.
+
+**Localization in two dimensions (0.18.0)**
+
+- `weak_localization_beta`: one loop equals -2/(pi g) (1e-14); every
+  class equals its printed series term by term (1e-14); the symplectic
+  series equals -2 beta_O(-t/2) to the t^5 term, as Evers and Mirlin
+  state; the full orthogonal series is 1, 5 and 16 % above one loop at
+  g = 2.5, 1.6 and 1, as the Supplemental Material of the letter
+  "Mg-capped GaN hole gases sit among neutral Mg at the two-dimensional
+  metal-insulator crossover" prints (measured 1.3, 4.5 and 15.8 %).
+- A clean strip conducts exactly its number of open channels (1e-6):
+  all of them at the band center with open sides, and those with
+  |E - eps_n| < 2 at E = 2.5.
+- The recursive and the dense NEGF routes give the same conductance for
+  a disordered sample (1e-9), and the same seed the same samples.
+- One dimension, weak disorder: d <ln T> / dL equals -2 gamma with
+  Thouless's gamma = W^2 / (24 (4 - E^2)) at E = 0.5, within four
+  standard errors of the sampling (measured within 1 %); the band
+  center E = 0 is avoided, where the Kappus-Wegner anomaly changes it.
+- Two disorders in the insulator: the conductance falls with size, and
+  the slope is more negative for the stronger disorder and smaller g.
 
 **External Bloch matrices, excitons and defects (0.17.0)**
 

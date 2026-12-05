@@ -1,7 +1,8 @@
 # Examples
 
 Each example below runs as written, and the output shown is what it
-printed with hamop 0.17.0. The model parameters are illustrative
+printed with hamop 0.18.0 (examples 1 to 23 print the same as with
+0.17.0). The model parameters are illustrative
 values, not fitted to any material, unless the text says otherwise.
 
 ## 1. Graphene: bands and the absorption plateau
@@ -950,3 +951,50 @@ for en, p in zip(e, parity):
 In-plane velocity matrix elements between an even and an odd state
 are zero (the tests check this to 1e-12), so a transition between
 them is dark for light at normal incidence.
+
+## 24. How a disordered 2D metal loses its conductance (new in 0.18.0)
+
+```python
+import hamop
+
+# How fast does a disordered 2D metal lose its conductance? The
+# perturbative scaling function, beta = d ln g / d ln L, against its first
+# term (g in e^2/h, both spins):
+for g in (5.0, 2.5, 1.6, 1.0):
+    full = hamop.weak_localization_beta(g)
+    one = hamop.weak_localization_beta(g, loops=1)
+    so = hamop.weak_localization_beta(g, "symplectic")
+    print(f"g = {g}: beta {full:+.4f} (one loop {one:+.4f}, "
+          f"{100 * (full / one - 1):.0f} % more); with strong spin-orbit "
+          f"{so:+.4f}")
+
+# The Anderson model on the square lattice (one spin, hopping 1): square
+# samples of 8 and 16 sites at two disorders, 60 samples each
+for w in (8.0, 14.0):
+    f = hamop.anderson_flow(8, 16, w, samples=60, seed=3)
+    print(f"W = {w:.0f}: typical g {f['g_small']:.3g} -> {f['g_large']:.3g}, "
+          f"beta = {f['beta']:+.2f} +/- {f['beta_error']:.2f}")
+```
+
+```
+g = 5.0: beta -0.1275 (one loop -0.1273, 0 % more); with strong spin-orbit +0.0636
+g = 2.5: beta -0.2579 (one loop -0.2546, 1 % more); with strong spin-orbit +0.1271
+g = 1.6: beta -0.4159 (one loop -0.3979, 5 % more); with strong spin-orbit +0.1974
+g = 1.0: beta -0.7370 (one loop -0.6366, 16 % more); with strong spin-orbit +0.3076
+W = 8: typical g 0.12 -> 0.0238, beta = -2.33 +/- 0.45
+W = 14: typical g 0.000808 -> 1.93e-06, beta = -8.71 +/- 0.91
+```
+
+`weak_localization_beta` is the scaling function of a two-dimensional
+metal from the perturbative series of the nonlinear sigma model (terms
+to five loops for the orthogonal class). Its first term is the familiar
+weak localization; the higher terms add 1 % at g = 2.5, 5 % at 1.6 and
+16 % at 1, so the first-order rate is good down to about g = 2 and
+needs care below. With strong spin-orbit coupling ("symplectic") the
+sign turns: antilocalization. `anderson_flow` measures the same slope
+numerically on the Anderson model, from the typical (geometric mean)
+two-terminal conductance of square samples of two sizes; deep in the
+insulator the slope is large and negative, close to ln g. These two
+small sizes and 60 samples are for speed; the error bar shows the
+sampling error, not the effect of the leads' contact resistance.
+
