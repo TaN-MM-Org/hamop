@@ -49,6 +49,8 @@ from .lab import (BandFit, band_information, compare_models,
                   sheet_conductivity_from_transmittance, sheet_optics)
 from .carriers import carrier_density, chemical_potential_from_density
 from .boltzmann import boltzmann_transport
+from .localization import (anderson_conductance, anderson_flow,
+                           anderson_layers, weak_localization_beta)
 from .geometry import (quantum_geometric_tensor, quantum_metric,
                        quantum_weight)
 from .wilson import hybrid_wannier_centers, z2_invariant, z2_invariant_3d
@@ -60,7 +62,7 @@ from .defects import (DefectBand, absorption_per_defect, defect_bands,
                       sigma_by_transition, site_weights, supercell,
                       symmetry_labels)
 
-__version__ = "0.17.1"
+__version__ = "0.18.0"
 __all__ = [
     "TightBindingModel", "gen_eigh", "KSpaceModel", "to_atomic_gauge",
     "wannier_exciton", "WannierExciton", "keldysh_potential",
@@ -94,4 +96,6 @@ __all__ = [
     "boltzmann_transport",
     "quantum_geometric_tensor", "quantum_metric", "quantum_weight",
     "hybrid_wannier_centers", "z2_invariant", "z2_invariant_3d",
+    "anderson_conductance", "anderson_flow", "anderson_layers",
+    "weak_localization_beta",
 ]
