@@ -1,6 +1,6 @@
 # How the results are checked
 
-350 automated tests run on every change, on Python 3.9, 3.10, 3.11,
+351 automated tests run on every change, on Python 3.9, 3.10, 3.11,
 3.12, 3.13 and 3.14, and once more on Python 3.10 with the oldest
 NumPy (1.22.0) and SciPy (1.8.0) the package allows. The numerical
 tests compare the package with a closed-form result, a symmetry, or a
@@ -369,6 +369,11 @@ tolerances the tests use:
   Thouless's gamma = W^2 / (24 (4 - E^2)) at E = 0.5, within four
   standard errors of the sampling (measured within 1 %); the band
   center E = 0 is avoided, where the Kappus-Wegner anomaly changes it.
+- Since 0.18.1 the samples are solved in one batched recursion; each
+  conductance equals `transmission` on the same sample from
+  `anderson_layers` with the same seed (1e-10; measured below 1e-14),
+  with open and periodic sides, at and away from the band center, and
+  for a single column.
 - Two disorders in the insulator: the conductance falls with size, and
   the slope is more negative for the stronger disorder and smaller g.
 

@@ -2,7 +2,7 @@
 
 Each example below runs as written, and the output shown is what it
 printed with hamop 0.18.0 (examples 1 to 23 print the same as with
-0.17.0). The model parameters are illustrative
+0.17.0, and example 24 the same with 0.18.1). The model parameters are illustrative
 values, not fitted to any material, unless the text says otherwise.
 
 ## 1. Graphene: bands and the absorption plateau
