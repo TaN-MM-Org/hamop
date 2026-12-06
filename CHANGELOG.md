@@ -5,6 +5,24 @@ an exact result; the release notes on GitHub carry the full anchor
 lists. Versions below 1.0 may move the API between minor versions;
 such changes are called out here and in the release notes.
 
+## 0.19.0 (2026-12-06)
+
+The Hall effect in the Boltzmann picture, which the limits listed as
+missing. Every earlier result is unchanged.
+
+### Added
+
+- `boltzmann_transport(..., hall=True)`: the weak-field Hall
+  conductivity sigma_abc (per tesla) and the Hall tensor R_abc
+  (E_a = R_abc j_b B_c; `[1, 0, 2]` is the usual R_H of a sheet), in the
+  relaxation-time approximation with tau(E), from the band velocities
+  and the exact band curvature of perturbation theory. Checked against
+  -1/(n e) and +1/(p e) for nearly parabolic bands in 2D and 3D, zero at
+  particle-hole symmetry, and N. P. Ong's geometric formula for
+  non-circular Fermi lines (1 %). Orthogonal models without dipole
+  blocks, nondegenerate bands.
+- Example 25; 4 new tests (355 in all).
+
 ## 0.18.1 (2026-12-06)
 
 Faster Anderson samples; no result changes.
