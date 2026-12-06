@@ -25,7 +25,8 @@ one. How fast is the scaling function beta(g) = d ln g / d ln L.
   functions of this package take.
 * `anderson_conductance`: the two-terminal conductance (Landauer, one
   spin, units of e^2/h) of many disorder samples, from the recursive
-  Green function (`transmission`).
+  Green function run over all samples at once (since 0.18.1; it equals
+  `transmission` sample by sample).
 * `anderson_flow`: the slope of the typical conductance,
   d <ln g> / d ln L, between square samples of two sizes, with its
   error from the spread of the samples: a numerical beta(g) to set
@@ -44,7 +45,7 @@ import math
 
 import numpy as np
 
-from .negf import transmission
+from .negf import _lead_sigmas
 
 __all__ = ["weak_localization_beta", "anderson_layers",
            "anderson_conductance", "anderson_flow"]
@@ -123,20 +124,57 @@ def anderson_conductance(length, width, disorder, samples=100, energy=0.0,
                          seed=0, hopping=1.0, periodic=False, eta=1e-9):
     """Two-terminal conductances g (one spin, e^2/h) of `samples`
     independent Anderson samples of `length` x `width` sites between
-    clean leads, at the given energy (in units of the hopping), from the
-    recursive Green function. Returns an array; with no disorder every
-    sample gives the number of open channels."""
+    clean leads, at the given energy (in units of the hopping). Returns an
+    array; with no disorder every sample gives the number of open
+    channels.
+
+    Since 0.18.1 all samples are solved together: the lead self-energies
+    are computed once, and the recursive Green function runs over the
+    columns with the samples stacked, so the work is batched matrix
+    inverses instead of one Python loop per sample. The samples are the
+    same as those of `anderson_layers` with the same seed, and the
+    conductances equal those of `transmission` for each sample (checked
+    in the tests).
+    """
     n = int(samples)
     if n < 1 or n != samples:
         raise ValueError("samples must be a whole number >= 1")
+    L, Wd = int(length), int(width)
+    if L < 1 or Wd < 1 or L != length or Wd != width:
+        raise ValueError("length and width must be whole numbers >= 1")
+    w = float(disorder)
+    if not (np.isfinite(w) and w >= 0):
+        raise ValueError("disorder must be >= 0")
+    t = float(hopping)
     rng = np.random.default_rng(seed)
-    out = np.empty(n)
-    for i in range(n):
-        lay, cp, h00, h01 = anderson_layers(length, width, disorder, rng,
-                                            hopping, periodic)
-        out[i] = transmission([float(energy)], lay, cp, h00, h01,
-                              eta=eta)[0]
-    return out
+    # the same draws, in the same order, as anderson_layers sample by
+    # sample: for each sample, each column, the sites of the column
+    onsite = rng.uniform(-w / 2, w / 2, (n, L, Wd))
+    _, _, chain, h01 = anderson_layers(1, Wd, 0.0, np.random.default_rng(0),
+                                       hopping, periodic)
+    E = float(energy)
+    sigL, sigR, gamL, gamR = _lead_sigmas(E, chain, h01, None, None,
+                                          float(eta))
+    z = E + 1j * float(eta)
+    base = z * np.eye(Wd) - chain                     # (W, W)
+    eye = np.eye(Wd)
+    # first column, coupled to the left lead
+    A = base[None] - onsite[:, 0, :, None] * eye[None] - sigL[None]
+    if L == 1:
+        A = A - sigR[None]
+    g = np.linalg.inv(A)                              # left-connected g_1
+    G = g.copy()                                      # G_(i,1)
+    for i in range(1, L):
+        A = base[None] - onsite[:, i, :, None] * eye[None] \
+            - (t * t) * g
+        if i == L - 1:
+            A = A - sigR[None]
+        g = np.linalg.inv(A)
+        # coupling between columns is -t times the identity
+        G = -t * (g @ G)
+    # T = Tr[Gamma_R G_N1 Gamma_L G_N1^dagger]
+    T = np.einsum("ij,njk,kl,nil->n", gamR, G, gamL, G.conj())
+    return T.real.copy()
 
 
 def anderson_flow(size_small, size_large, disorder, samples=100,
