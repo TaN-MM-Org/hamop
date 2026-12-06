@@ -97,3 +97,18 @@ def test_flow_in_the_insulating_regime():
     assert strong["g_typical"] < weak["g_typical"] < 1
     with pytest.raises(ValueError):
         lo.anderson_flow(8, 8, 5.0)
+
+
+def test_batched_samples_equal_one_transmission_each():
+    # 0.18.1: all samples in one batched recursion; each equals the NEGF
+    # transmission of the same sample from anderson_layers (same seed)
+    for (L, W, w, E, per) in ((9, 6, 4.0, 0.3, False), (12, 5, 15.0, 0.0,
+                                                          False),
+                              (7, 7, 2.0, 1.1, True), (1, 4, 3.0, 0.2,
+                                                       False)):
+        got = lo.anderson_conductance(L, W, w, samples=12, energy=E, seed=4,
+                                      periodic=per)
+        rng = np.random.default_rng(4)
+        ref = np.array([transmission([E], *lo.anderson_layers(
+            L, W, w, rng, periodic=per), eta=1e-9)[0] for _ in range(12)])
+        assert got == pytest.approx(ref, rel=1e-10)
