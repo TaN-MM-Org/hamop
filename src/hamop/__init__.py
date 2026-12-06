@@ -62,7 +62,7 @@ from .defects import (DefectBand, absorption_per_defect, defect_bands,
                       sigma_by_transition, site_weights, supercell,
                       symmetry_labels)
 
-__version__ = "0.18.1"
+__version__ = "0.19.0"
 __all__ = [
     "TightBindingModel", "gen_eigh", "KSpaceModel", "to_atomic_gauge",
     "wannier_exciton", "WannierExciton", "keldysh_potential",

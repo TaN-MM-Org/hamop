@@ -35,6 +35,37 @@ Re(v^a_nm v^b_mn), which is basis independent.  With a constant tau the
 conductivity equals the Drude weight times tau / (pi hbar), and the
 tests check that identity.
 
+The Hall effect (new in 0.19.0, ``hall=True``).  In a weak magnetic
+field B the current gains the term j_a = sigma_abc E_b B_c, with, in the
+same approximation (Ziman, Principles of the Theory of Solids, Ch. 7;
+BoltzTraP Eq. 11),
+
+    sigma_abc = -spin q^3 / A * sum_k w_k sum_n tau(e_n)^2 (-df/de)
+                eps_cuv v_a v_v (1/hbar^2) d^2 e_n / dk_b dk_u,
+
+q = -e the electron's charge (the second order of the linearized
+Boltzmann equation with the Lorentz force q v x B), and the Hall tensor follows from
+E = rho j - rho (sigma_..c B_c) rho j: R_abc = -(rho S_c rho)_ab with
+(S_c)_ab = sigma_abc and rho = sigma^-1, so E_a = R_abc j_b B_c (for a
+2D sheet in the xy plane, B along z, ``R_H = R_yxz`` with the usual
+E_y = R_H j_x B_z).  The band curvature (inverse mass) is the exact
+second derivative of each band from perturbation theory,
+
+    d^2 e_n / dk_a dk_b = Re <n|d_a d_b H|n>
+                          + 2 Re sum_{m not degenerate with n}
+                            <n|d_a H|m><m|d_b H|n> / (e_n - e_m),
+
+for orthogonal models without intra-atomic dipole blocks (others are
+refused for the Hall part).  The formula needs nondegenerate bands; a
+mesh on which degenerate states carry more than ``max_share`` of the
+conductivity is refused for the Hall part (use the spinless model with
+spin=2 rather than a spin-degenerate one).  The tests check it against
+-1/(n e) for a nearly parabolic band of electrons, +1/(p e) for holes,
+zero at the particle-hole symmetric point of the square lattice, and,
+for a non-circular Fermi line, against N. P. Ong's geometric formula
+(Phys. Rev. B 43, 193 (1991)) for the area swept by the mean free path,
+computed independently from the Fermi contour.
+
 Units: SI.  For p lattice vectors the conductivity is in S m^(2-p)
 (S/m in 3D, S per square for a 2D sheet, S m for a 1D chain or
 ribbon), kappa_e in W m^(2-p) / K, S in V/K and the Lorenz ratio in
@@ -57,6 +88,78 @@ if TYPE_CHECKING:
     from .model import TightBindingModel
 
 __all__ = ["boltzmann_transport"]
+
+
+def _second_derivs(model, K):
+    """d_a d_b H(k) for every row of K: (nk, dim, dim, nao, nao)."""
+    nk, dim = K.shape
+    n = model.nao
+    D2 = np.zeros((nk, dim, dim, n, n), dtype=complex)
+    for oi, oj, d, Hb, Sb in model._terms():
+        ph = np.exp(1j * (K @ d))
+        ni, nj = Hb.shape
+        for a in range(dim):
+            for b in range(dim):
+                c = -d[a] * d[b]
+                if c != 0.0:
+                    D2[:, a, b, oi:oi + ni, oj:oj + nj] += \
+                        (c * ph)[:, None, None] * Hb
+    return 0.5 * (D2 + np.conj(np.swapaxes(D2, -1, -2)))
+
+
+def _hall_states(model, kpts, weights, thresh, degen_tol):
+    """For every state: w_k eps_cuv M_a M_v W_bu summed into an array
+    Y (n_states, dim, dim, 3) (eV^3 A^4; M = hbar v, W the band
+    curvature d^2 e / dk dk in eV A^2), and a flag (n_states,) for states
+    with a degenerate partner (new in 0.19.0)."""
+    if model.has_overlap():
+        raise ValueError("the Hall part of boltzmann_transport is for "
+                         "orthogonal models only")
+    if model.has_dipoles():
+        raise ValueError("the Hall part of boltzmann_transport does not "
+                         "take intra-atomic dipole blocks")
+    dim = model.positions.shape[1]
+    p = model.cell.shape[0]
+    if p != dim:
+        raise ValueError("the Hall part needs as many lattice vectors as "
+                         "dimensions (not a ribbon)")
+    dirs = tuple(range(dim))
+    eps3 = np.zeros((3, 3, 3))
+    eps3[0, 1, 2] = eps3[1, 2, 0] = eps3[2, 0, 1] = 1.0
+    eps3[0, 2, 1] = eps3[2, 1, 0] = eps3[1, 0, 2] = -1.0
+    Ys, flags = [], []
+    K_all = model._karray(kpts)
+    start = 0
+    for w, e, c, der in _eig_chunks(model, kpts, weights, thresh=thresh,
+                                    vectors=True, directions=dirs):
+        m = e.shape[0]
+        K = K_all[start:start + m]
+        start += m
+        ch = np.conj(np.swapaxes(c, 1, 2))
+        M = [ch @ der[a][0] @ c for a in dirs]          # (m, nb, nb)
+        D2 = _second_derivs(model, K)
+        diff = e[:, :, None] - e[:, None, :]
+        pair = np.abs(diff) <= degen_tol
+        with np.errstate(divide="ignore", invalid="ignore"):
+            inv = np.where(pair, 0.0, 1.0 / np.where(pair, 1.0, diff))
+        nb = e.shape[1]
+        W = np.zeros((m, nb, 3, 3))
+        for a in dirs:
+            for b in dirs:
+                Dab = np.einsum("kin,kij,kjn->kn", np.conj(c), D2[:, a, b],
+                                c).real
+                pert = 2.0 * np.real(np.sum(M[a] * np.swapaxes(M[b], 1, 2)
+                                            * inv, axis=2))
+                W[:, :, a, b] = Dab + pert
+        V = np.zeros((m, nb, 3))
+        for a in dirs:
+            V[:, :, a] = np.real(np.diagonal(M[a], axis1=1, axis2=2))
+        # Y_abc = eps_cuv V_a V_v W_bu
+        Y = np.einsum("cuv,kna,knv,knbu->knabc", eps3, V, V, W)
+        Ys.append((w[:, None, None, None, None] * Y)
+                  .reshape(-1, 3, 3, 3)[:, :dim, :dim, :])
+        flags.append((pair.sum(axis=2) > 1).ravel())
+    return np.concatenate(Ys), np.concatenate(flags).astype(float)
 
 
 def _states(model, kpts, weights, thresh, degen_tol):
@@ -90,7 +193,8 @@ def boltzmann_transport(model: TightBindingModel, mu: ArrayLike, T: float,
                                                    ArrayLike]] = 1e-14,
                         spin: float = 2, thresh: float = 1e-10,
                         degen_tol: float = 1e-9,
-                        max_share: float = 0.05) -> Dict[str, Any]:
+                        max_share: float = 0.05,
+                        hall: bool = False) -> Dict[str, Any]:
     """Conductivity, Seebeck coefficient and electronic thermal
     conductivity of a periodic model in the relaxation-time
     approximation of the Boltzmann equation.
@@ -123,6 +227,15 @@ def boltzmann_transport(model: TightBindingModel, mu: ArrayLike, T: float,
     which the model is not periodic (across a ribbon) nothing conducts,
     and S is taken in the conducting subspace (a pseudo-inverse of L_0).
 
+    hall : (new in 0.19.0) also return ``sigma_hall`` (dim, dim, 3), the
+        weak-field Hall conductivity sigma_abc per tesla (S m^(2-p) / T;
+        the third index is the field direction x, y, z) and
+        ``hall_coefficient`` (dim, dim, 3), R_abc with E_a = R_abc j_b
+        B_c, in m^p / C (m^2/C for a 2D sheet, m^3/C in 3D); for a 2D
+        model ``hall_coefficient[1, 0, 2]`` is the usual R_H.  Not for
+        overlap models, models with dipole blocks or ribbons (see the
+        module docstring).
+
     Refused: a finite model, T <= 0, a non-positive or non-finite tau,
     a mu with no state within 60 kT (far outside the bands, or deep in
     a wide gap) or at which nothing conducts (L_0 = 0, a flat band), and
@@ -152,6 +265,8 @@ def boltzmann_transport(model: TightBindingModel, mu: ArrayLike, T: float,
         raise ValueError("periodic model: give mesh or kpts")
 
     e, X = _states(model, kpts, weights, thresh, degen_tol)
+    if hall:
+        Y, degen = _hall_states(model, kpts, weights, thresh, degen_tol)
     if callable(tau):
         tau_n = np.asarray(tau(e.copy()), dtype=float)
         if tau_n.shape != e.shape:
@@ -171,6 +286,16 @@ def boltzmann_transport(model: TightBindingModel, mu: ArrayLike, T: float,
     Xf = X.reshape(X.shape[0], dim * dim)
     trX = np.trace(X, axis1=1, axis2=2)
     out = {"sigma": [], "seebeck": [], "kappa": [], "lorenz": []}
+    if hall:
+        out["sigma_hall"] = []
+        out["hall_coefficient"] = []
+        # sigma_abc in SI per tesla: -q^3 tau^2 spin / V * sum w g' M M W
+        # / hbar^4, with M = hbar v (eV A), W (eV A^2), g' = -df/de (1/eV)
+        q = -E_CHARGE
+        hall_si = (-q ** 3 * spin / (vol * 1e-10 ** p)  # 1/m^p
+                   * E_CHARGE ** 3 * 1e-40               # eV^3 A^4 -> SI
+                   / E_CHARGE                            # 1/eV -> 1/J
+                   / (HBAR_EVS * E_CHARGE) ** 4)         # hbar^4 in J s
     for m in mus:
         x = (e - m) / kT
         if not np.any(np.abs(x) < 60.0):
@@ -205,6 +330,22 @@ def boltzmann_transport(model: TightBindingModel, mu: ArrayLike, T: float,
         with np.errstate(invalid="ignore", divide="ignore"):
             lor = np.where(diag > 1e-12 * total,
                            np.diag(heat) / (diag * T * T), np.nan)
+        if hall:
+            gh = tau_n * g                               # tau^2 (-df/de)
+            if float((gh * degen * trX).sum()) > max_share * float(
+                    (gh * trX).sum()):
+                raise ValueError(
+                    "the Hall part needs nondegenerate bands, but "
+                    f"degenerate states carry more than {max_share:.0%} of "
+                    f"the conductivity at mu = {m:.6g} eV (a "
+                    "spin-degenerate model: use the spinless one with "
+                    "spin=2)")
+            S3 = hall_si * np.tensordot(gh, Y, axes=(0, 0))  # (dim, dim, 3)
+            rho = np.linalg.pinv(sig, rcond=1e-12)
+            R = np.stack([-(rho @ S3[:, :, c] @ rho) for c in range(3)],
+                         axis=2)
+            out["sigma_hall"].append(S3)
+            out["hall_coefficient"].append(R)
         out["sigma"].append(sig)
         out["seebeck"].append(-(inv0 @ L1) / T)
         out["kappa"].append(kap)
@@ -215,4 +356,8 @@ def boltzmann_transport(model: TightBindingModel, mu: ArrayLike, T: float,
     kunit = {1: "W m/K", 2: "W/K", 3: "W/(m K)"}[p]
     res["units"] = {"sigma": unit, "seebeck": "V/K", "kappa": kunit,
                     "lorenz": "V^2/K^2"}
+    if hall:
+        res["units"]["sigma_hall"] = unit + "/T"
+        res["units"]["hall_coefficient"] = {1: "m/C", 2: "m^2/C",
+                                            3: "m^3/C"}[p]
     return res
