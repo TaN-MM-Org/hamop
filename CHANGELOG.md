@@ -5,6 +5,21 @@ an exact result; the release notes on GitHub carry the full anchor
 lists. Versions below 1.0 may move the API between minor versions;
 such changes are called out here and in the release notes.
 
+## 0.18.1 (2026-12-06)
+
+Faster Anderson samples; no result changes.
+
+### Changed
+
+- `anderson_conductance` (and so `anderson_flow`) solves all samples
+  together: the lead self-energies once, then the recursive Green
+  function over the columns with the samples stacked. Measured: 100
+  samples of 16 x 16 in 0.06 s instead of 0.60 s, 32 x 32 in 0.76 s
+  instead of 3.1 s, 400 chains of 200 sites in 0.01 s instead of 2.6 s.
+  The samples are the same as before for the same seed, and a new test
+  checks every conductance against `transmission` on the same sample
+  (1e-10; measured below 1e-14).
+
 ## 0.18.0 (2026-12-05)
 
 Localization in two dimensions, used in the Supplemental Material of
