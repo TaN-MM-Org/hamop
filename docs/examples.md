@@ -2,7 +2,8 @@
 
 Each example below runs as written, and the output shown is what it
 printed with hamop 0.18.0 (examples 1 to 23 print the same as with
-0.17.0, and example 24 the same with 0.18.1). The model parameters are illustrative
+0.17.0, and example 24 the same with 0.18.1; example 25 is new in
+0.19.0). The model parameters are illustrative
 values, not fitted to any material, unless the text says otherwise.
 
 ## 1. Graphene: bands and the absorption plateau
@@ -998,3 +999,48 @@ insulator the slope is large and negative, close to ln g. These two
 small sizes and 60 samples are for speed; the error bar shows the
 sampling error, not the effect of the leads' contact resistance.
 
+
+## 25. Hall coefficient of a band, electrons and holes (new in 0.19.0)
+
+```python
+import numpy as np
+from hamop import TightBindingModel, boltzmann_transport
+
+# Illustrative square lattice (a = 2.5 Angstrom) with nearest-neighbor
+# hopping -1 eV and next-nearest 0.35 eV; tau = 10 fs.
+m = TightBindingModel(positions=[[0.0, 0.0]], norb=1, cell=[[2.5, 0.0], [0.0, 2.5]])
+for image, t in (((1, 0), -1.0), ((0, 1), -1.0), ((1, 1), 0.35), ((1, -1), 0.35)):
+    m.add_hop(0, 0, image, [[t]])
+
+mus = np.array([-2.0, -1.0, 0.0, 1.0, 3.0, 4.6])
+r = boltzmann_transport(m, mus, 300.0, mesh=300, tau=1e-14, hall=True)
+e = 1.602176634e-19
+for mu, R, s in zip(mus, r["hall_coefficient"], r["sigma"]):
+    RH = R[1, 0, 2]                                  # E_y = R_H j_x B_z
+    print(f"mu {mu:+.1f} eV: R_H {RH:+.3f} m^2/C, 1/(e R_H) = {1 / (e * RH):+.2e} "
+          f"carriers/m^2, sheet resistance {1 / s[0, 0]:.0f} ohm")
+```
+
+```
+mu -2.0 eV: R_H -0.614 m^2/C, 1/(e R_H) = -1.02e+19 carriers/m^2, sheet resistance 1213 ohm
+mu -1.0 eV: R_H +0.353 m^2/C, 1/(e R_H) = +1.77e+19 carriers/m^2, sheet resistance 334 ohm
+mu +0.0 eV: R_H +0.502 m^2/C, 1/(e R_H) = +1.24e+19 carriers/m^2, sheet resistance 275 ohm
+mu +1.0 eV: R_H +0.692 m^2/C, 1/(e R_H) = +9.02e+18 carriers/m^2, sheet resistance 280 ohm
+mu +3.0 eV: R_H +1.504 m^2/C, 1/(e R_H) = +4.15e+18 carriers/m^2, sheet resistance 414 ohm
+mu +4.6 eV: R_H +4.987 m^2/C, 1/(e R_H) = +1.25e+18 carriers/m^2, sheet resistance 1110 ohm
+```
+
+A Hall measurement reports R_H, and `1 / (e R_H)` is often read as the
+carrier density with its sign. `boltzmann_transport(..., hall=True)`
+computes R_H from the bands in the same relaxation-time picture as the
+conductivity: the weak-field Hall conductivity follows from the band
+velocities and the band curvature (the inverse effective mass), and
+R_H from it and the conductivity. Near the bottom of the band the
+carriers are electrons and R_H is negative. Here the sign changes
+already below the middle of the band: past the saddle point of this
+band (at -1.4 eV) the Fermi line closes around the corner of the
+Brillouin zone, and the carriers behave as holes, although the band is
+less than half full. `1 / (e R_H)` is then not the electron density.
+With a constant tau, R_H does not depend on tau. The weak-field formula
+holds when `omega_c tau` is small; the Hall part is for orthogonal
+models with nondegenerate bands.

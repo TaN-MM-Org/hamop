@@ -196,7 +196,8 @@ gives its inputs, units and conventions.
 
 - `boltzmann_transport`: the conductivity tensor, the Seebeck tensor,
   the electronic thermal conductivity at zero current and the Lorenz
-  ratio of a periodic model, in the relaxation-time approximation of
+  ratio of a periodic model, and with `hall=True` (new in 0.19.0) the
+  weak-field Hall conductivity and Hall coefficient (example 25), in the relaxation-time approximation of
   the Boltzmann equation (Madsen and Singh, Comput. Phys. Commun. 175,
   67 (2006)), for one chemical potential or many at once (example 13,
   tutorial 3). The relaxation time is a constant or a function of the

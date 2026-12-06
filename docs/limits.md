@@ -257,9 +257,14 @@ These are deliberate choices, not oversights:
   (not on its direction or on k), no scattering back into the state
   (no vertex corrections), and only the electrons' heat conduction (no
   phonons, no phonon drag). It needs `hbar / tau` small against `kT`
-  and the band spacing, and it does not give the Hall coefficient. On
-  a model with fewer lattice vectors than dimensions the Seebeck tensor
-  is taken in the conducting directions only.
+  and the band spacing. Its Hall part (`hall=True`, since 0.19.0) is
+  the weak-field limit (`omega_c tau` small), for orthogonal models
+  without dipole blocks, with as many lattice vectors as dimensions and
+  nondegenerate bands in the thermal window; it is refused otherwise.
+  The anomalous Hall effect of the Berry curvature is not part of it
+  (see `sigma_tensor` for that). On a model with fewer lattice vectors
+  than dimensions the Seebeck tensor is taken in the conducting
+  directions only.
 - Models with fewer lattice vectors than dimensions (ribbons) work with
   the bands, DOS, optics, carrier and Boltzmann functions,
   `berry_phase`, `hybrid_wannier_centers`, the time-reversal fold and

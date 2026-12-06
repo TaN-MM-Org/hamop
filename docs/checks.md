@@ -1,6 +1,6 @@
 # How the results are checked
 
-351 automated tests run on every change, on Python 3.9, 3.10, 3.11,
+355 automated tests run on every change, on Python 3.9, 3.10, 3.11,
 3.12, 3.13 and 3.14, and once more on Python 3.10 with the oldest
 NumPy (1.22.0) and SciPy (1.8.0) the package allows. The numerical
 tests compare the package with a closed-form result, a symmetry, or a
@@ -376,6 +376,27 @@ tolerances the tests use:
   for a single column.
 - Two disorders in the insulator: the conductance falls with size, and
   the slope is more negative for the stronger disorder and smaller g.
+
+**Hall effect in the Boltzmann picture (0.19.0)**
+
+- A nearly parabolic band: the Hall coefficient of the square lattice
+  near its bottom is -1/(n e) and near its top +1/(p e), with n and p
+  counted on the same k-grid, to 0.3 %; an elliptical pocket (hoppings
+  -1 and -0.4 eV) gives -1/(n e) too, and a constant tau drops out
+  (1e-10). At half filling particle-hole symmetry gives R_H = 0
+  (1e-12).
+- Non-circular Fermi lines (next-nearest hopping 0.35 eV): the Hall
+  conductivity of an electron pocket at Gamma and a hole pocket at M
+  equals N. P. Ong's geometric formula, from the area swept by the mean
+  free path around the Fermi line, traced independently by root
+  finding, to 1 % at 150 K (the remaining difference is the finite
+  temperature: done once outside the test suite, 0.4 % at 150 K and
+  1.5 % at 300 K for the electron pocket, on meshes of 400 and 800),
+  with opposite signs for the two pockets.
+- Simple cubic lattice near its band bottom: R_yxz, R_zyx and R_xzy are
+  each -1/(n e) within 1 %.
+- Refused: overlap models, and a mesh on which degenerate states carry
+  the conductivity (an explicitly spin-degenerate model).
 
 **External Bloch matrices, excitons and defects (0.17.0)**
 
