@@ -5,6 +5,19 @@ an exact result; the release notes on GitHub carry the full anchor
 lists. Versions below 1.0 may move the API between minor versions;
 such changes are called out here and in the release notes.
 
+## 0.19.1 (2026-12-16)
+
+The MoS2 vacancy study that hamop comes from is now published:
+T. M. Mahim, M. M. Rahman and A. S. M. Mohsin, "Sub-gap optical
+absorption of sulfur vacancies in monolayer MoS2: supercell size
+effects, vacancy arrangement, and a machine-learning Hamiltonian
+model", Materials Today Communications, 116944 (2026),
+doi:10.1016/j.mtcomm.2026.116944. The README, the package docstring,
+the method notes of `kspace`, `excitons` and `defects`, and
+CITATION.cff now cite the published article instead of the
+manuscript; the section numbers they point to were checked against
+the accepted manuscript. No code changed, and every result is the same.
+
 ## 0.19.0 (2026-12-06)
 
 The Hall effect in the Boltzmann picture, which the limits listed as

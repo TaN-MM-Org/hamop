@@ -162,12 +162,13 @@ Excellent tools cover parts of this space: [PythTB](https://www.physics.rutgers.
 The package started as the general-purpose engine of a study of
 sulfur vacancies in monolayer MoS2, whose code is at
 https://github.com/Tanvir-Mahmud-Mahim/mos2-vacancy-optics. The
-revised version of that study is
+study is published as
 
 > T. M. Mahim, M. M. Rahman and A. S. M. Mohsin, "Sub-gap optical
 > absorption of sulfur vacancies in monolayer MoS2: supercell size
 > effects, vacancy arrangement, and a machine-learning Hamiltonian
-> model", manuscript (2026).
+> model", Materials Today Communications, 116944 (2026),
+> [doi:10.1016/j.mtcomm.2026.116944](https://doi.org/10.1016/j.mtcomm.2026.116944).
 
 It computes the optical conductivity from the Hamiltonian and overlap
 matrices with exact k-derivatives, measures and removes the effect of
@@ -177,7 +178,7 @@ electron-hole interaction with a model Bethe-Salpeter equation. Version
 `exciton_spectrum`, `wannier_exciton`, `supercell`,
 `sigma_by_transition`, `absorption_per_defect` and the mirror labels).
 The first version of the study took the k-derivatives from real-space
-blocks rebuilt on a coarse k-mesh; the revised version shows that this
+blocks rebuilt on a coarse k-mesh; the published version shows that this
 overestimates the absorption of distorted supercells, and the
 `KSpaceModel` exists so that the shortcut is not needed. The
 material-specific parts (DFT extraction, the machine-learned
