@@ -46,7 +46,8 @@ this is exactly the Kubo result, which the tests check.
 Source of the method: T. M. Mahim, M. M. Rahman and A. S. M. Mohsin,
 "Sub-gap optical absorption of sulfur vacancies in monolayer MoS2:
 supercell size effects, vacancy arrangement, and a machine-learning
-Hamiltonian model" (revised manuscript, 2026), Section 2.3 and
+Hamiltonian model", Materials Today Communications, 116944 (2026),
+doi:10.1016/j.mtcomm.2026.116944, Section 2.3 and
 Supplementary Section S6. The thin-layer interaction is from
 N. S. Rytova, Moscow Univ. Phys. Bull. 3, 30 (1967) and L. V. Keldysh,
 JETP Lett. 29, 658 (1979).

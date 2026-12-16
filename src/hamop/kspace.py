@@ -37,7 +37,8 @@ changed the integrated absorption by less than 0.1 %.
 Source of the method: T. M. Mahim, M. M. Rahman and A. S. M. Mohsin,
 "Sub-gap optical absorption of sulfur vacancies in monolayer MoS2:
 supercell size effects, vacancy arrangement, and a machine-learning
-Hamiltonian model" (revised manuscript, 2026), Section 2.2 and
+Hamiltonian model", Materials Today Communications, 116944 (2026),
+doi:10.1016/j.mtcomm.2026.116944, Section 2.2 and
 Supplementary Section S2.
 
 What the tests hold this module to: a model built from blocks and the

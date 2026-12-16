@@ -32,7 +32,8 @@ states of the same parity.
 Source of the procedure: T. M. Mahim, M. M. Rahman and A. S. M. Mohsin,
 "Sub-gap optical absorption of sulfur vacancies in monolayer MoS2:
 supercell size effects, vacancy arrangement, and a machine-learning
-Hamiltonian model" (revised manuscript, 2026), Sections 2.2 and 3.1 to
+Hamiltonian model", Materials Today Communications, 116944 (2026),
+doi:10.1016/j.mtcomm.2026.116944, Sections 2.2 and 3.1 to
 3.3 and Supplementary Section S3.
 
 What the tests hold these tools to: a pristine supercell gives the same

@@ -13,10 +13,11 @@ defects in supercells (`supercell`, `sigma_by_transition`,
 `absorption_per_defect`).
 
 Where it comes from: the study of sulfur vacancies in monolayer MoS2 by
-T. M. Mahim, M. M. Rahman and A. S. M. Mohsin, revised as "Sub-gap
-optical absorption of sulfur vacancies in monolayer MoS2: supercell
-size effects, vacancy arrangement, and a machine-learning Hamiltonian
-model" (manuscript, 2026; code:
+T. M. Mahim, M. M. Rahman and A. S. M. Mohsin, "Sub-gap optical
+absorption of sulfur vacancies in monolayer MoS2: supercell size
+effects, vacancy arrangement, and a machine-learning Hamiltonian model",
+Materials Today Communications, 116944 (2026),
+doi:10.1016/j.mtcomm.2026.116944 (code:
 https://github.com/Tanvir-Mahmud-Mahim/mos2-vacancy-optics). This
 package is the general-purpose engine distilled from that pipeline.
 """
@@ -62,7 +63,7 @@ from .defects import (DefectBand, absorption_per_defect, defect_bands,
                       sigma_by_transition, site_weights, supercell,
                       symmetry_labels)
 
-__version__ = "0.19.0"
+__version__ = "0.19.1"
 __all__ = [
     "TightBindingModel", "gen_eigh", "KSpaceModel", "to_atomic_gauge",
     "wannier_exciton", "WannierExciton", "keldysh_potential",
